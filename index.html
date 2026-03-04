@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Content & Quote – refined questionnaire</title>
+
+<style>
+/* modern reset / mobile first */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  padding: 20px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+h2 {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e1e1e;
+  border-left: 4px solid #000;
+  padding-left: 12px;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #bbb;
+  font-size: 1rem;
+  background: #fff;
+  transition: border 0.2s;
+}
+
+textarea:focus, input:focus {
+  border-color: #000;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+}
+
+button {
+  margin-top: 24px;
+  padding: 16px 14px;
+  width: 100%;
+  background: #000;         /* pure black */
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  background: #222;
+}
+
+button:active {
+  background: #444;
+  transform: scale(0.98);
+}
+
+.quote-box {
+  margin-top: 40px;
+  background: #f9fafc;
+  padding: 24px;
+  border-radius: 16px;
+  display: none;
+  border: 1px solid #e0e0e0;
+}
+
+.quote-box h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
+  border-left: none;
+  padding-left: 0;
+}
+
+#quoteContent {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid #000;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 20px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  margin: 20px 0 12px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #000;
+}
+
+/* mobile fine‑tuning */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  .container {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 24px;
+  }
+  textarea, input {
+    padding: 14px;
+    font-size: 1rem;
+  }
+  button {
+    padding: 18px 14px;
+    font-size: 1.2rem;
+  }
+  .quote-box {
+    padding: 18px;
+  }
+  label {
+    font-size: 1rem;
+  }
+  input[type="checkbox"] {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 16px;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Website Content Submission</h1>
+
+<form id="form">
+
+  <!-- 1️⃣ Hero Section (Authority First) -->
+  <h2>1️⃣ Hero Section</h2>
+  <textarea id="hero_headline" placeholder="Big headline – e.g. Synergy Property Management" required></textarea>
+  <textarea id="hero_subhead" placeholder="Professional subheading – e.g. Professional Management Across Multiple Residential Buildings" required></textarea>
+  <textarea id="hero_subtext" placeholder="Short subtext – e.g. Reliable property management solutions delivering operational efficiency and long-term value. Simple. Clean. No hype." required></textarea>
+
+  <!-- 2️⃣ Who We Are (Trust) -->
+  <h2>2️⃣ Who We Are </h2>
+  <textarea id="about" placeholder="Short paragraph: who they are, years active, focus on reliability, professionalism, systems. Keep neutral and corporate." required></textarea>
+
+  <!-- 3️⃣ What We Do (Clarity) -->
+  <h2>3️⃣ What We Do </h2>
+  <textarea id="services" placeholder="Bullet points like:&#10;• Building Maintenance Coordination&#10;• Tenant Communication Management&#10;• Service & Repairs Oversight&#10;• Operational Support" required></textarea>
+
+  <!-- 4️⃣ Buildings Managed (Proof) -->
+  <h2>4️⃣ Buildings Managed </h2>
+  <textarea id="buildings" placeholder="List buildings or show them in clean cards. This section gives weight in a meeting." required></textarea>
+
+  <!-- 5️⃣ Vision / Commitment (Stability Close) -->
+  <h2>5️⃣ Vision / Commitment</h2>
+  <textarea id="closing" placeholder="e.g. Our focus is long-term building partnerships, operational efficiency, and professional service delivery." required></textarea>
+
+  <!-- Branding (optional) -->
+  <h2>Branding</h2>
+  <input type="text" id="colors" placeholder="Preferred Colours (optional)">
+  <input type="text" id="avoid" placeholder="Words to avoid (optional)">
+
+  <!-- Project Details (only timeline) -->
+  <h2>Project Details</h2>
+  <input type="text" id="timeline" placeholder="Delivery Timeline – e.g. 3 days" required>
+
+  <button type="button" onclick="generateQuote()">Generate Quote</button>
+
+</form>
+
+<div class="quote-box" id="quoteBox">
+  <h2>Project Quote</h2>
+  <div id="quoteContent"></div>
+
+  <label>
+    <input type="checkbox" id="agree">
+    I confirm and agree to the scope, timeline, and investment above.
+  </label>
+
+  <button onclick="sendWhatsApp()">Agree & Send via WhatsApp</button>
+</div>
+
+</div>
+
+<script>
+
+function generateQuote() {
+  // get all field values
+  let headline = document.getElementById('hero_headline').value.trim();
+  let subhead = document.getElementById('hero_subhead').value.trim();
+  let subtext = document.getElementById('hero_subtext').value.trim();
+  let about = document.getElementById('about').value.trim();
+  let services = document.getElementById('services').value.trim();
+  let buildings = document.getElementById('buildings').value.trim();
+  let closing = document.getElementById('closing').value.trim();
+  let colors = document.getElementById('colors').value.trim();
+  let avoid = document.getElementById('avoid').value.trim();
+  let timeline = document.getElementById('timeline').value.trim();
+
+  // required fields (all except branding)
+  if (!headline || !subhead || !subtext || !about || !services || !buildings || !closing || !timeline) {
+    alert("Please fill in all required fields (Hero headline, subhead, subtext, about, services, buildings, closing, timeline).");
+    return;
+  }
+
+  let scope = `
+Scope of Work:
+• Design and development of a professional one-page website
+• Structured sections: Hero, About, Services, Buildings Managed, Closing
+• Informational only (no contact forms or backend systems)
+• 1-2 revision rounds included
+
+Timeline:
+${timeline}
+
+Investment:
+R1000 fixed
+
+Terms & Conditions:
+• 50% upfront payment required to begin
+• Remaining 50% due upon completion before handover
+• Additional revisions beyond scope billed separately
+`;
+
+  document.getElementById("quoteContent").innerText = scope;
+  document.getElementById("quoteBox").style.display = "block";
+  document.getElementById('quoteBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function sendWhatsApp() {
+  if (!document.getElementById("agree").checked) {
+    alert("Please agree to the quote terms before proceeding.");
+    return;
+  }
+
+  let headline = document.getElementById('hero_headline').value;
+  let subhead = document.getElementById('hero_subhead').value;
+  let subtext = document.getElementById('hero_subtext').value;
+  let about = document.getElementById('about').value;
+  let services = document.getElementById('services').value;
+  let buildings = document.getElementById('buildings').value;
+  let closing = document.getElementById('closing').value;
+  let colors = document.getElementById('colors').value;
+  let avoid = document.getElementById('avoid').value;
+  let timeline = document.getElementById('timeline').value;
+
+  let message = `
+Website Project Confirmation:
+
+1️⃣ HERO SECTION:
+Headline: ${headline}
+Subheading: ${subhead}
+Subtext: ${subtext}
+
+2️⃣ WHO WE ARE :
+${about}
+
+3️⃣ WHAT WE DO :
+${services}
+
+4️⃣ BUILDINGS MANAGED :
+${buildings}
+
+5️⃣ VISION / COMMITMENT:
+${closing}
+
+BRANDING:
+Colours: ${colors || '(not specified)'}
+Words to avoid: ${avoid || '(none)'}
+
+TIMELINE:
+${timeline}
+
+INVESTMENT:
+R1000 fixed
+
+Client confirms agreement to scope, pricing, and terms.
+`;
+
+  // Replace with your WhatsApp number (international format, no '+')
+  let whatsappNumber = "+27750901381"; // e.g., "1234567890"
+  let url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
